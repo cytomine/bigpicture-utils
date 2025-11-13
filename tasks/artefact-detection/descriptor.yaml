@@ -1,0 +1,37 @@
+name: Artefact detection
+name_short: artefact_detection
+version: 1.0.0
+namespace: diagnijmegen.artefact.detection
+$schema: https://raw.githubusercontent.com/cytomine/cytomine/refs/heads/main/app-engine/src/main/resources/schemas/tasks/task.v0.json
+authors:
+  - first_name: Marina
+    last_name: D'Amato
+    organization: Radboudumc
+    email: marina.damato@radboudumc.nl
+    is_contact: true
+
+configuration:
+  input_folder: /home/user/data/images
+  output_folder: /home/user/output
+  image:
+    file: /diagnijmegen.artefact.detection-1.0.0.tar
+
+inputs:
+  tumor:
+    display_name: wsi
+    type: image
+    description: Input wsi
+
+outputs:
+  output_scores:
+    display_name: Scores
+    type: file
+    description: Output scores
+  tumor_artifacts:
+    display_name: Artifact masks
+    type: image
+    description: Output artifact masks
+  tumor_tissue:
+    display_name: Tissue masks
+    type: image
+    description: Output tissue masks
